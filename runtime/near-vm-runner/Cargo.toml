@@ -17,6 +17,7 @@ anyhow = { workspace = true, optional = true }
 blst.workspace = true
 bn.workspace = true
 borsh.workspace = true
+clap = { workspace = true, optional = true }
 dashmap.workspace = true
 ed25519-dalek.workspace = true
 enum-map.workspace = true
@@ -35,6 +36,7 @@ rand.workspace = true
 rayon = { workspace = true, optional = true }
 ripemd.workspace = true
 serde.workspace = true
+serde_json = { workspace = true, optional = true }
 sha2.workspace = true
 sha3.workspace = true
 stdx.workspace = true
@@ -125,13 +127,15 @@ protocol_schema = [
     "near-schema-checker-lib/protocol_schema",
 ]
 
+bench_contracts_compilation = ["wasmtime_vm", "dep:clap", "dep:serde_json"]
+
 # Use this feature to enable counting of fees and costs applied.
 costs_counting = []
 
 [[bin]]
 name = "bench-contracts-compilation"
 path = "benchmarks/compile_contracts.rs"
-required-features = ["wasmtime_vm"]
+required-features = ["bench_contracts_compilation"]
 
 [[test]]
 name = "compiler_daemon"

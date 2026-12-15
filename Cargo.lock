@@ -5287,6 +5287,7 @@ dependencies = [
  "bolero",
  "borsh",
  "bytesize",
+ "clap",
  "cov-mark",
  "csv",
  "dashmap",

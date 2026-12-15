@@ -41,6 +41,11 @@ We also have a fuzzing setup:
 $ cd runtime/near-vm-runner && RUSTC_BOOTSTRAP=1 cargo fuzz run runner
 ```
 
+## Corpus compilation benchmark
+
+See [Benchmark contract compilation](benchmarks/README.md) for offline
+Wasmtime comparisons on a sealed mainnet Wasm manifest.
+
 ## Profiling
 
 `tracing` crate is used to collect Rust code profile data via manual instrumentation.

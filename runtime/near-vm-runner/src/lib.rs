@@ -65,4 +65,18 @@ pub(crate) const EXPORT_PREFIX: &str = "\0";
 #[doc(hidden)]
 pub mod internal {
     pub use crate::runner::VMKindExt;
+
+    #[cfg(feature = "bench_contracts_compilation")]
+    pub fn wasmtime_45_compiler_engine(
+        max_memory_pages: u32,
+    ) -> wasmtime_45::Result<wasmtime_45::Engine> {
+        crate::wasmtime_45_runner::create_compiler_engine(max_memory_pages)
+    }
+
+    #[cfg(feature = "bench_contracts_compilation")]
+    pub fn wasmtime_48_compiler_engine(
+        max_memory_pages: u32,
+    ) -> wasmtime_48::Result<wasmtime_48::Engine> {
+        crate::wasmtime_48_runner::create_compiler_engine(max_memory_pages)
+    }
 }

@@ -4,14 +4,24 @@ use near_primitives_core::version::PROTOCOL_VERSION;
 use near_vm_runner::{ContractCode, MockContractRuntimeCache, precompile_contract};
 use std::sync::Arc;
 
+#[cfg(target_os = "linux")]
+mod corpus;
+
 fn main() -> anyhow::Result<()> {
+    if std::env::args_os().nth(1).is_some_and(|arg| arg == "manifest" || arg == "worker") {
+        #[cfg(target_os = "linux")]
+        return corpus::main();
+        #[cfg(not(target_os = "linux"))]
+        anyhow::bail!("manifest benchmarking requires Linux");
+    }
+
     let env_filter = near_o11y::EnvFilterBuilder::from_env().verbose(Some("vm")).finish()?;
     let _subscriber = near_o11y::default_subscriber(env_filter, &Default::default()).global();
 
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.is_empty() {
         eprintln!("usage: bench-contracts-compilation <path>...");
-        eprintln!("  example: bench-contracts-compilation contracts/*.wasm");
+        eprintln!("  or: bench-contracts-compilation manifest --help");
         std::process::exit(1);
     }
 
